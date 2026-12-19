@@ -1043,9 +1043,10 @@ function tick(now) {
   speed += (target - speed) * (1 - Math.exp(-dt / 0.6));
   lastDt = dt;
   if (!still.matches) { angle -= speed * dt; wheel2 += 0.6 * dt; clockT += dt; } else clockT = 4;
-  draw();
+  if (now - lastDraw >= 48) { draw(); lastDraw = now; } // redraw ~20 times a second, not every frame
   frame = visible ? requestAnimationFrame(tick) : 0;
 }
+let lastDraw = 0;
 const PHONE = matchMedia("(max-width:760px)").matches; // phones: the station stands still
 const run = () => { if (PHONE) return; if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; if (visible) run(); }, { rootMargin: "120px 0px" }).observe(stage);

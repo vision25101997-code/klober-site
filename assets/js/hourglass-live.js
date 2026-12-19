@@ -2197,7 +2197,7 @@ function frame(now) {
   const dt = Math.min(0.05, (now - (last || now)) / 1000);
   last = now;
   step(dt);
-  if (dirty && (flipping || M.settle > 0 || now - lastDraw > 110)) { draw(); lastDraw = now; }
+  if (dirty && ((flipping || M.settle > 0) ? now - lastDraw >= 48 : now - lastDraw > 110)) { draw(); lastDraw = now; } // at most ~20 redraws a second
   if (onScreen) requestAnimationFrame(frame); else last = 0;
 }
 const hit = hgRoot.closest(".iso-stage") || hgRoot;
